@@ -8,7 +8,7 @@ Published on Nexus Mods by [FauxNoodles](https://next.nexusmods.com/profile/Faux
 
 ## Download
 
-Grab the latest build from the [Releases](../../releases) page. See the [Code signing policy](#code-signing-policy) for Windows signing.
+Grab the latest build from the [Releases](../../releases) page. Windows builds are currently unsigned: see the [Code signing policy](#code-signing-policy).
 
 - **Windows:** `NexusModCleanup-windows.exe`
 - **Linux:** `NexusModCleanup-linux` (run `chmod +x NexusModCleanup-linux` once)
@@ -96,11 +96,14 @@ gh attestation verify NexusModCleanup-windows.exe -R Adaptive-Protocol/Nexus-Mod
 
 ## Code signing policy
 
-Signing is being set up, so releases made before it's ready are unsigned and Windows may warn about them. From then on, the Windows app (`NexusModCleanup-windows.exe`, shipped in the Nexus .7z as `NexusModCleanup.exe`) is signed with [Microsoft Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/). The publisher Windows shows is the developer's registered business, whose identity Microsoft validated. To check a file, open its Properties and then the Digital Signatures tab.
+Releases are currently unsigned, so Windows may warn about the app the first time you run it. To check that a download is the file this repository built, see [Verifying downloads](#verifying-downloads).
 
-- Signed files are built only by this repository's GitHub Actions workflow, from the tagged source. Nothing is signed on a personal computer.
-- Each release runs in a protected `release` environment and is approved by the maintainer, [Adaptive-Protocol](https://github.com/Adaptive-Protocol), before signing.
-- The workflow refuses to release an unsigned Windows file once signing is switched on, and checks the signature before publishing.
+Signing the Windows app through [SignPath Foundation](https://signpath.org)'s program for open-source projects is planned once the project qualifies for it. How releases are made, now and then:
+
+- The maintainer, [Adaptive-Protocol](https://github.com/Adaptive-Protocol), is the only committer, reviewer and release approver.
+- Every change reaches `main` through a pull request that the maintainer reviews and merges. `main` is protected: its history can't be rewritten, and a change must pass the build checks before it lands.
+- Release files are built only by this repository's GitHub Actions workflow, from the tagged source. Nothing is built or signed on a personal computer.
+- Once signing is on, the maintainer approves each signing request by hand, and the workflow refuses to release an unsigned Windows file and checks the signature before publishing.
 
 **Privacy policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
