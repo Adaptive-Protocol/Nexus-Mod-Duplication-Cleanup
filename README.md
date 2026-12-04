@@ -88,11 +88,9 @@ Delete `NexusModCleanup.exe` and the docs that came with it. To remove its setti
 
 ## Verifying downloads
 
-Every release binary is built by GitHub Actions straight from this repository, with a `.sha256` checksum and a signed build-provenance attestation alongside it:
+Every release binary is built by GitHub Actions straight from this repository, with a signed build-provenance attestation. The release page shows each file's SHA-256 next to it.
 
 ```
-sha256sum -c NexusModCleanup-linux.sha256                       # Linux
-Get-FileHash NexusModCleanup-windows.exe                        # Windows PowerShell; compare with the .sha256 file
 gh attestation verify NexusModCleanup-windows.exe -R Adaptive-Protocol/Nexus-Mod-Duplication-Cleanup
 ```
 

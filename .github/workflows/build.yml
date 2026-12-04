@@ -150,8 +150,6 @@ jobs:
           }
 
       - if: startsWith(github.ref, 'refs/tags/')
-        run: cd dist && sha256sum "${{ matrix.asset }}" > "${{ matrix.asset }}.sha256"
-      - if: startsWith(github.ref, 'refs/tags/')
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: dist/${{ matrix.asset }}
@@ -174,5 +172,4 @@ jobs:
           cp README.md pkg/ && cp LICENSE pkg/LICENSE.txt
           a="NexusModCleanup-windows.7z"   # no version in the name: Nexus shows the version and adds it to downloads itself
           (cd pkg && 7z a -t7z -mx=9 "../$a" .) && 7z t "$a"
-          sha256sum "$a" > "$a.sha256"
-          gh release upload "$GITHUB_REF_NAME" "$a" "$a.sha256" -R "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$GITHUB_REF_NAME" "$a" -R "$GITHUB_REPOSITORY" --clobber
