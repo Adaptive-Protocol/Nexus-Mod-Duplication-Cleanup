@@ -98,12 +98,12 @@ gh attestation verify NexusModCleanup-windows.exe -R Adaptive-Protocol/Nexus-Mod
 
 Releases are currently unsigned, so Windows may warn about the app the first time you run it. To check that a download is the file this repository built, see [Verifying downloads](#verifying-downloads).
 
-Signing the Windows app through [SignPath Foundation](https://signpath.org)'s program for open-source projects is planned once the project qualifies for it. How releases are made, now and then:
+The plan is to sign the Windows app with [Microsoft Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/). Signing starts once Microsoft has validated the maintainer's identity, and the publisher Windows shows will be the name Microsoft validated. How releases are made, now and then:
 
 - The maintainer, [Adaptive-Protocol](https://github.com/Adaptive-Protocol), is the only committer, reviewer and release approver.
 - Every change reaches `main` through a pull request that the maintainer reviews and merges. `main` is protected: its history can't be rewritten, and a change must pass the build checks before it lands.
 - Release files are built only by this repository's GitHub Actions workflow, from the tagged source. Nothing is built or signed on a personal computer.
-- Once signing is on, the maintainer approves each signing request by hand, and the workflow refuses to release an unsigned Windows file and checks the signature before publishing.
+- Once signing is on, the Windows release runs in a protected `release` environment, and the workflow refuses to release an unsigned Windows file and checks the signature before publishing.
 
 **Privacy policy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
